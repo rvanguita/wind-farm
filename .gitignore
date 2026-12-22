@@ -1,2 +1,9 @@
 # Jupyter
 .ipynb_checkpoints/
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Unfinished runs of scripts/evaluate.py
+results/*.partial/
