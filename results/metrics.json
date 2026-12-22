@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:47:37+00:00",
+  "generated_at": "2026-12-22T19:08:18+00:00",
   "versions": {
     "python": "3.12.13",
     "numpy": "2.5.5",
@@ -67,6 +67,7 @@
     "wmape": "percent: 100 * sum(|error|) / sum(|actual|)",
     "std": "sample standard deviation across folds (ddof=1)",
     "pooled": "computed once over the predictions of all folds",
+    "pooled_window_months": "the same, only for test rows of window_test_months: random_5_fold and the three windows then cover exactly the same rows",
     "shared_sensor_readings_pct": "test rows whose exact sensor reading is also in training"
   },
   "schemes": {
@@ -93,7 +94,14 @@
         "mae": 7.158461720800174,
         "wmape": 17.41106441497014
       },
-      "seconds": 49.1
+      "pooled_window_months": {
+        "rows": 20627,
+        "r2": 0.8847108726615998,
+        "rmse": 10.843765412510503,
+        "mae": 7.34086040270508,
+        "wmape": 17.358982709977546
+      },
+      "seconds": 51.7
     },
     "random_5_fold": {
       "folds": [
@@ -186,7 +194,14 @@
         "mae": 7.197146377786385,
         "wmape": 17.55042443637085
       },
-      "seconds": 244.1
+      "pooled_window_months": {
+        "rows": 82508,
+        "r2": 0.88363243537788,
+        "rmse": 10.878734771569768,
+        "mae": 7.3732030349750834,
+        "wmape": 17.451156598726147
+      },
+      "seconds": 247.9
     },
     "chronological_holdout": {
       "folds": [
@@ -211,7 +226,14 @@
         "mae": 8.118739660681804,
         "wmape": 22.69851260251318
       },
-      "seconds": 51.2
+      "pooled_window_months": {
+        "rows": 33953,
+        "r2": 0.8538317230468747,
+        "rmse": 10.797407196851923,
+        "mae": 7.97191259780308,
+        "wmape": 23.226522819789263
+      },
+      "seconds": 28.7
     },
     "expanding_window": {
       "folds": [
@@ -374,7 +396,14 @@
         "mae": 8.32712623431801,
         "wmape": 19.70893562039763
       },
-      "seconds": 362.9
+      "pooled_window_months": {
+        "rows": 82508,
+        "r2": 0.8671710185710304,
+        "rmse": 11.622748411965276,
+        "mae": 8.32712623431801,
+        "wmape": 19.70893562039763
+      },
+      "seconds": 335.9
     },
     "sliding_window": {
       "folds": [
@@ -537,7 +566,14 @@
         "mae": 8.756665937524666,
         "wmape": 20.725585316665626
       },
-      "seconds": 156.6
+      "pooled_window_months": {
+        "rows": 82508,
+        "r2": 0.8566460451691744,
+        "rmse": 12.074447159176284,
+        "mae": 8.756665937524666,
+        "wmape": 20.725585316665626
+      },
+      "seconds": 173.2
     },
     "gap_window": {
       "folds": [
@@ -700,7 +736,14 @@
         "mae": 9.278565434604776,
         "wmape": 21.9608354256262
       },
-      "seconds": 179.3
+      "pooled_window_months": {
+        "rows": 82508,
+        "r2": 0.8391289678287919,
+        "rmse": 12.790906964284316,
+        "mae": 9.278565434604776,
+        "wmape": 21.9608354256262
+      },
+      "seconds": 141.6
     }
   }
 }

@@ -58,3 +58,10 @@ def test_window_training_months(data):
 def test_random_5_fold_tests_every_row_once(data):
     tested = pd.concat(pd.Series(test) for _, _, test in v.splits(data, "random_5_fold"))
     assert sorted(tested) == list(range(len(data)))
+
+
+def test_window_months_select_the_rows_the_windows_test(data):
+    """The shuffled 5-fold is compared with the windows on exactly these rows."""
+    selected = data.index[v.in_window_months(data["date_time"])]
+    tested = pd.concat(pd.Series(test) for _, _, test in v.splits(data, "expanding_window"))
+    assert sorted(tested) == list(selected)

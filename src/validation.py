@@ -155,6 +155,11 @@ def build_model(n_jobs=4, **overrides):
     return xgb.XGBRegressor(**params)
 
 
+def in_window_months(dates):
+    """Mask of the dates that fall in the months tested by the three windows."""
+    return dates.dt.to_period("M").isin(WINDOW_TEST_MONTHS).to_numpy()
+
+
 def shared_readings_pct(data, train, test):
     """Share of test rows whose exact sensor reading also appears in the training rows.
 

@@ -28,7 +28,7 @@ METRICS = ("r2", "rmse", "mae", "wmape")
 
 
 def evaluate_scheme(data, scheme, threads):
-    folds, actual, predicted = [], [], []
+    folds, actual, predicted, dates = [], [], [], []
     started = time.perf_counter()
     for label, train, test in v.splits(data, scheme):
         fold_started = time.perf_counter()
@@ -40,6 +40,7 @@ def evaluate_scheme(data, scheme, threads):
         predicted.append(fold_predicted)
         train_dates = data.loc[train, "date_time"]
         test_dates = data.loc[test, "date_time"]
+        dates.append(test_dates)
         fold = {
             "label": label,
             "train_rows": len(train),
@@ -62,7 +63,13 @@ def evaluate_scheme(data, scheme, threads):
         table = pd.DataFrame(folds)[list(METRICS)]
         result["mean"] = {m: float(table[m].mean()) for m in METRICS}
         result["std"] = {m: float(table[m].std(ddof=1)) for m in METRICS}
-    result["pooled"] = v.score(np.concatenate(actual), np.concatenate(predicted))
+    actual, predicted = np.concatenate(actual), np.concatenate(predicted)
+    result["pooled"] = v.score(actual, predicted)
+    same_months = v.in_window_months(pd.concat(dates))
+    result["pooled_window_months"] = {
+        "rows": int(same_months.sum()),
+        **v.score(actual[same_months], predicted[same_months]),
+    }
     result["seconds"] = round(time.perf_counter() - started, 1)
     return result
 
@@ -124,6 +131,7 @@ def main():
             "wmape": "percent: 100 * sum(|error|) / sum(|actual|)",
             "std": "sample standard deviation across folds (ddof=1)",
             "pooled": "computed once over the predictions of all folds",
+            "pooled_window_months": "the same, only for test rows of window_test_months: random_5_fold and the three windows then cover exactly the same rows",
             "shared_sensor_readings_pct": "test rows whose exact sensor reading is also in training",
         },
         "schemes": results,
