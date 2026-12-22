@@ -97,9 +97,9 @@ As explained by [Mario Filho](https://mariofilho.com/validacao-de-series-tempora
 
 RMSE and MAE are in percentage points of the rated power. The first four columns are computed once over all the predictions of each scheme.
 
-The three windows test the same ten months, and the expanding window has the lowest error of them: more past data helps. It is the reference result of this project. On exactly the same rows, the shuffled 5-fold gives an R² of 0.884 and an RMSE of 10.88. The RMSE of the expanding window is about 7% higher, a sign of how much the shuffled test flatters the model. By month, its R² goes from 0.782 in August 2010 to 0.902 in January 2011. The chronological holdout tests other months, so its numbers are not directly comparable with those of the windows.
+The three windows test the same ten months, and the expanding window has the lowest error of them: more past data helps. It is the reference result of this project. On exactly the same rows, the shuffled 5-fold gives an R² of 0.884 and an RMSE of 10.88. The RMSE of the expanding window is about 7% higher, a sign of how much the shuffled test flatters the model. Not all of the gap comes from shuffling: the 5-fold always trains on about 83,600 rows, and the window on 17,606 to 91,643. By month, its R² goes from 0.782 in August 2010 to 0.902 in January 2011. The chronological holdout tests other months, so its numbers are not directly comparable with those of the windows.
 
-To reproduce the table, run `python scripts/evaluate.py`. It needs numpy, pandas, scikit-learn, and xgboost, in the versions recorded in `results/metrics.json`.
+To reproduce the table, run `python scripts/evaluate.py`. It takes about 16 minutes with 4 threads and needs numpy, pandas, scikit-learn, and xgboost, in the versions recorded in `results/metrics.json`. The notebook also imports matplotlib, seaborn, lightgbm, optuna, and shap.
 
 ### Corrections and Limits
 
@@ -111,7 +111,7 @@ These results replace earlier ones, which had two errors:
 What still limits the results:
 
 - The hyperparameters came from a search scored on the test part of the random split, and they were not tuned again.
-- The dates remain approximate: counted from the rows of WT3, the series ends on May 16, 2011, after the documented end of April 30.
+- The dates remain approximate: counted from the rows of WT3, the series ends on May 16, 2011, after the documented end of April 30. For 2,261 rows of WT4 there is no matching reading in WT3, so their dates are interpolated from the neighbouring rows, and some repeat.
 - The model is not told which turbine a row belongs to. WT3 and WT4 have the same readings at the same instant, but not the same power. Adding the turbine as an input is the natural next step.
 
 ### What the Model Uses
@@ -129,4 +129,4 @@ In this analysis, the data from a wind farm was examined. Some analyses of the d
 
 The validation of a time series was also studied, comparing shuffled schemes with four that follow the time order: a chronological holdout and the expanding, sliding, and gap windows.
 
-The model used in this analysis was XGBRegressor. Predicting each month with all the previous ones (expanding window), it reached an R² of 0.867 and an RMSE of 11.62 percentage points of the rated power. The shuffled 5-fold gave an R² of 0.888 and an RMSE of 10.60 for the same model, a better number that would not hold for a month the model has never seen.
+The model used in this analysis was XGBRegressor. Predicting each month with all the previous ones (expanding window), it reached an R² of 0.867 and an RMSE of 11.62 percentage points of the rated power. On the same rows, the shuffled 5-fold gave an R² of 0.884 and an RMSE of 10.88, a better number that would not hold for a month the model has never seen.

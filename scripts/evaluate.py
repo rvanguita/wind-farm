@@ -81,6 +81,8 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if set(args.schemes) != set(v.SCHEMES) and args.output == parser.get_default("output"):
+        parser.error("a partial run would overwrite results/metrics.json: choose another --output")
 
     partial_dir = args.output.with_name(args.output.name + ".partial")
     if partial_dir.exists() and not args.resume:

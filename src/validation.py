@@ -74,6 +74,7 @@ def positions_on(reference, frame):
     WT3 and WT4 hang on the same met mast, so one instant has the same five readings in both
     files. WT4 skips rows that WT3 keeps: counting rows alone leaves its dates up to 37 days
     behind, and a test month of one turbine then sits in the training months of the other.
+    Rows without a match in `reference` are placed between their neighbours.
     """
     ours = reference[SENSORS].assign(position=np.arange(len(reference)))
     theirs = frame[SENSORS].assign(row=np.arange(len(frame)))
